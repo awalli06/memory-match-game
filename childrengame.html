@@ -1,0 +1,97 @@
+<! 
+Name: Alhan Walli 
+Date Created: 17th February 2025
+Purpose: HTML Structure for Title Screen, Form, Help Screen, Game Container, 
+Win/Lose Screens 
+-->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Memory Magic</title>
+    <link rel="stylesheet" href="Css/gamestyle.css">
+</head>
+<body>
+    <button class="btn help-btn" id="gameHelp">? HELP</button>
+    <div class="overlay" id="overlay1">
+        <h1 class="game-title">🧙‍♀️ Memory Magic 🧙‍♀️</h1>
+        <p class="sub-text">Click below to test your memory skills!</p>
+        <div class="buttons">
+            <button class="btn play-btn">▶ PLAY</button>
+        </div>
+    </div>
+
+    <div class="form">
+        <h2>Enter Your Details</h2>
+        <label for="name">Name:</label>
+        <input type="text" id="name" placeholder="Enter your name" required>
+        <p id="nameWarning" class="warning" style="display: none;">Name must be between 2-20 characters and contain only letters.</p>
+        
+        <label for="age">Age:</label>
+        <input type="number" id="age" placeholder="Enter your age" required>
+        <p id="ageWarning" class="warning" style="display: none;">Age must be a valid number between 1 and 100.</p>
+        
+        <label for="color">Favorite Color:</label>
+        <input type="color" id="color">
+
+        <div id="colorPreview"></div>
+        <div id="formbuttons">
+            <button class="btn submit-btn" disabled>Submit</button>
+            <button class="btn back-btn" id="backform">⬅ Back</button>
+        </div>
+    </div>
+
+    <div class="overlay" id="overlay2" style="display: none;">
+        <h1 class="game-title"> Game Instructions 🎮</h1>
+        <p class="sub-text">
+            Welcome to Memory Magic, a thrilling memory match challenge! Test your memory and strategy as you progress through three levels of increasing difficulty. But beware—you have limited picks to complete all levels!
+            🔹 How to Play: <br>
+            🃏 Click on two cards to reveal them.<br>
+            ✅ If they match, they stay flipped!<br>
+            ❌ If they do not match, they flip back.<br>
+            🔢 Every pair you pick reduces your total Picks Counter.<br>
+            ⚠️ Game Over Condition: <br>
+            If your Picks Counter reaches 0, the game ends! <br>
+            Complete all 3 levels before running out of picks to win!  <br>
+            🧠 Tips: <br>
+            Memorize card positions to save picks! <br>
+            Think strategically before flipping cards. <br>
+            The faster you match, the better your chances of winning! <br>
+            🎩 Are you ready to test your memory skills? Lets play! 🚀 <br>
+        </p>
+        <div class="buttons">
+            <button class="btn back-btn" id="backhelp">⬅ Back</button>
+        </div>
+    </div>
+
+    <div id="gameContainer" style="display: none;">
+        <h2 id="welcomeMessage"></h2> 
+        <p id="score">Score: 0</p>
+        <p id="attempts">Attempts Left: 2</p>
+        <div id="memoryGame"></div>  
+         
+    </div>
+
+    <div id="gameOverOverlay" class="overlay" style="display: none;">
+        <h1>Game Over</h1>
+        <p id="gameOverMessage" class="sub-text"></p>
+        <button id="gameOverTryAgain" class="btn tryAgainButton">Try Again</button>
+        <button id="gameOverExit" class="btn exit-btn">X EXIT</button>
+    </div>
+
+    <div id="gameWinOverlay" class="overlay" style="display: none;">
+        <h1> Congratulations You Won!</h1>
+        <p id="gameWinMessage" class="subtext"></p>
+        <p class = "sub-text">If you found it too easy, click the Challenge Button<br>
+        You'll play the same game but with less attempts given! Good Luck!</p>
+        <button id = "gameWinTryAgain" class="btn tryAgainButton">Play Again</button>
+        <button id = "gameWinExit" class="btn exit-btn">X EXIT</button>        
+        <button id="harderTryAgainButton" class="btn">Challenge!</button>
+
+    </div>
+    <script src="Js/gamescript.js"></script>
+
+</body>
+</html>

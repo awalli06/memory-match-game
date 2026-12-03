@@ -1,0 +1,430 @@
+/*
+Name: Alhan Walli 
+Date Created: 17th February 2025
+Purpose: CSS Styling for all elements, animations for card flipping, 
+hover events for buttons and media Queries for smaller screens
+*/
+* {
+    margin: 0;
+    box-sizing: border-box;
+}
+body {
+    font-family: "Comic Sans MS", "Arial Black", sans-serif;
+    text-align: center;
+    background: url('Game-Art-and-Design-Schools.webp') no-repeat center center/cover;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+.overlay {
+    background: rgba(0, 0, 0, 0.7);
+    width: 90%;
+    max-width: 600px;
+    padding: 30px;
+    border-radius: 20px;
+}
+.game-title {
+    font-size: 50px;
+    color: #ffdd57;
+    text-shadow: 5px 5px 10px rgba(255, 255, 255, 0.7);
+    margin-bottom: 10px;
+}
+.sub-text {
+    font-size: 20px;
+    color: #fff;
+    margin-bottom: 20px;
+    font-style: italic;
+}
+.buttons {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+}
+.btn {
+    font-size: 24px;
+    padding: 15px;
+    width: 80%;
+    max-width: 300px;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: 0.3s;
+    font-weight: bold;
+    text-transform: uppercase;
+}
+.play-btn {
+    background: #4CAF50;
+    color: white;
+    box-shadow: 0px 4px 8px rgba(76, 175, 80, 0.6);
+}
+.play-btn:hover {
+    background: #45a049;
+    transform: scale(1.1);
+}
+.help-btn {
+    background: #ff9800;
+    box-shadow: 0px 4px 8px rgba(255, 152, 0, 0.6);
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    color: white;
+    font-size: 16px;
+    padding: 10px 15px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: bold;
+}
+.help-btn:hover {
+    background: #e68900;
+    transform: scale(1.1);
+}
+.form {
+    background: rgba(255, 255, 255, 0.9);
+    width: 90%;
+    max-width: 400px;
+    padding: 20px;
+    border-radius: 15px;
+    box-shadow: 0px 8px 20px rgba(0, 0, 0, 0.2);
+    display: none;
+    text-align: left;
+}
+.form h2 {
+    text-align: center;
+    margin-bottom: 20px;
+}
+.form label {
+    font-size: 18px;
+    display: block;
+    margin-top: 10px;
+}
+.form input {
+    width: 100%;
+    padding: 8px;
+    margin-top: 5px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+}
+.submit-btn {
+    background: #007bff;
+    color: white;
+    margin-top: 20px;
+}
+.submit-btn:hover {
+    background: #0056b3;
+}
+#colorPreview {
+    width: 100px;
+    height: 100px;
+    margin: 15px auto;
+    border-radius: 10px;
+    border: 2px solid #000;
+    background-color: #ffffff; 
+}
+.back-btn {
+    background: #ff3e3e;
+    color: white;
+    margin-top: 10px;
+    padding-top: -5px;
+}
+.back-btn:hover {
+    background: #e33e3e;
+}
+#formbuttons {
+    padding-left: 60px;
+}
+#nameWarning {
+    color: orangered;
+}
+#ageWarning {
+    color: orangered;
+}
+.submit-btn:disabled {
+    background-color: #a0c4ff; 
+    cursor: not-allowed;
+    opacity: 0.6; 
+}
+#gameContainer {
+    text-align: center;
+    margin-top: 20px;
+}
+#welcomeMessage {
+    font-size: 24px;
+    font-weight: bold;
+    margin-bottom: 15px;
+}
+#memoryGame {
+    display: grid;
+    grid-template-columns: repeat(4, 100px);
+    grid-template-rows: repeat(4, 100px);
+    gap: 10px;
+    justify-content: center;
+    padding: 20px;
+}
+#memoryGame[data-level="2"] {
+    gap: 25px;
+    grid-template-columns: repeat(5, 80px);
+    grid-template-rows: repeat(5, 80px);  
+}
+#memoryGame[data-level="3"] {
+    gap: 42px;
+    grid-template-columns: repeat(6, 60px);
+    grid-template-rows: repeat(6, 60px); 
+}
+.card {
+    width: 100px;
+    height: 100px;
+    background-color: #ffffff;
+    color: black;
+    font-size: 24px;
+    font-weight: bold;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border: 2px solid black;
+    cursor: pointer;
+    position: relative;
+    transform-style: preserve-3d;
+    transition: transform 0.5s;
+}
+.card:hover {
+    background-color: #e0e0e0;
+    transform: scale(1.05);
+}
+
+.card .front,
+.card .back {
+    width: 100%;
+    height: 100%;
+    position: absolute;
+    backface-visibility: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 24px;
+    font-weight: bold;
+}
+.card .front {
+    background-color: #f8f8f8;
+    border: 2px solid black;
+}
+.card .back {
+    background-color: white;
+    background-size: cover;
+    background-position: center;
+    transform: rotateY(180deg);
+}
+.card.flipped {
+    transform: rotateY(180deg);
+}  
+#gameOverOverlay h1 {
+    font-size: 48px;
+    margin-bottom: 20px;
+    color: #ffdd57;
+    text-shadow: 5px 5px 10px rgba(255, 255, 255, 0.7);
+}
+#gameOverMessage {
+    font-size: 20px;
+    font-weight: bold;
+    margin-top: 10px;
+    }
+.tryAgainButton {
+    background-color: #007bff;
+    color: white;
+    box-shadow: 0px 4px 6px rgba(0, 123, 255, 0.4);
+}  
+.tryAgainButton:hover {
+    background-color: #0056b3;
+}
+.exit-btn {
+    background-color: #ff4444;
+    color: white;
+    box-shadow: 0px 4px 6px rgba(255, 68, 68, 0.4);
+ }
+.exit-btn:hover {
+    background-color: #cc0000;
+}
+#gameOverOverlay .btn {
+    font-size: 18px;
+    padding: 12px 20px;
+    margin: 10px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: bold;
+    display: inline-block;
+    width: 150px;
+    text-align: center;
+}
+.card.free {
+    background-color: #f8f8f8;
+    border: 2px solid black;
+    pointer-events: none; 
+}
+#gameWinOverlay h1 {
+    font-size: 48px;
+    margin-bottom: 20px;
+    color: #ffdd57;
+    text-shadow: 5px 5px 10px rgba(255, 255, 255, 0.7);
+}
+#gameWinMessage {
+    font-size: 20px;
+    font-weight: bold;
+    margin-top: 10px;
+    color: white;
+    margin-bottom: 15px;
+}
+#gameWinOverlay .btn {
+    font-size: 18px;
+    padding: 12px 20px;
+    margin: 10px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: bold;
+    display: inline-block;
+    width: 150px;
+    text-align: center;
+}
+#harderTryAgainButton {
+    background-color: blueviolet;
+    color: white;
+}
+#harderTryAgainButton:hover {
+    background-color: darkorchid;
+}
+
+/* Media Query for Screens Smaller than 400px */
+@media (max-width: 400px) {
+    .overlay {
+        width: 95%;
+        padding: 15px;
+        max-width: 320px;
+    }
+    .game-title {
+        font-size: 28px;
+    }
+    .sub-text {
+        font-size: 14px;
+    }
+    .buttons {
+        gap: 10px;
+    }
+    .btn {
+        font-size: 18px;
+        padding: 10px;
+        width: 90%;
+        max-width: 240px;
+    }
+    .form {
+        width: 95%;
+        padding: 15px;
+        max-width: 320px;
+    }
+    .form h2 {
+        font-size: 20px;
+    }
+    .form label {
+        font-size: 16px;
+    }
+    .form input {
+        font-size: 14px;
+        padding: 6px;
+    }
+    #colorPreview {
+        width: 80px;
+        height: 80px;
+    }
+    #formbuttons {
+        padding-left: 30px;
+    }
+    .submit-btn {
+        font-size: 16px;
+        padding: 8px;
+    }
+    .back-btn {
+        font-size: 16px;
+        padding: 8px;
+    }
+    #overlay2 {
+        width: 95%;
+        padding: 15px;
+        max-width: 320px;
+    }
+    #overlay2 .sub-text {
+        font-size: 14px;
+        text-align: left;
+        padding: 10px;
+    }
+    #overlay2 .btn {
+        font-size: 16px;
+        padding: 10px;
+    }
+    .help-btn {
+        font-size: 14px;
+        padding: 6px;
+        top: 5px;
+        right: 5px;
+    }
+    #gameContainer {
+        width: 95%;
+        max-width: 400px;
+        padding: 10px;
+    }
+    #welcomeMessage {
+        font-size: 22px;
+        margin-bottom: 10px;
+    }
+    #score, #attempts {
+        font-size: 16px;
+    }
+    #memoryGame {
+        display: grid;
+        justify-content: center;
+        margin: auto;
+        padding: 10px;
+    }
+    #memoryGame[data-level="1"] {
+        grid-template-columns: repeat(4, 20vw);
+        grid-template-rows: repeat(4, 20vw);
+    }
+    #memoryGame[data-level="2"] {
+        grid-template-columns: repeat(5, 30px); 
+        grid-template-rows: repeat(5, 40px);
+        gap: 7%;
+    }
+    #memoryGame[data-level="2"] .card {
+        width: 50px;
+        height: 50px;
+        font-size: 14px;
+    }
+    #memoryGame[data-level="3"] {
+        grid-template-columns: repeat(6, 50px); 
+        grid-template-rows: repeat(6, 50px);
+        gap: 4%;
+    }
+    .card {
+        width: 100%; 
+        height: 100%;
+        font-size: 16px; 
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        border: 2px solid black;
+        cursor: pointer;
+        position: relative;
+        transform-style: preserve-3d;
+        transition: transform 0.5s;
+    }
+    .card .front, .card .back {
+        width: 100%;
+        height: 100%;
+        position: absolute;
+        backface-visibility: hidden;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        font-size: 16px;
+    }
+}
